@@ -14,7 +14,8 @@
 | Main goals | 1. **Deep understanding** of how a prediction market works. 2. **Get a job / crack interviews.** |
 | Interests | Prefers low-level "under the hood" first, then the abstraction (liked node:http before Express). Very curious about networking (bytes, TCP/IP, protocols). |
 | Best learning style | **Story + analogy first**, then picture, then code (see `TEACHING.md` §4) |
-| Pace note | Day 1: learner said "too many new things at once, I can forget" when given ~10 terms in one message. Max 3–4 new terms per message. Introduce a term only when it is needed. Let the learner write terms in own words. Day 2: learner said "you didn't let me debug it" after I gave 3 problems with big hints at once. When the learner is debugging: say only that a bug exists (or hint step 1), one problem at a time. Wait for `hint`. **Day 2 (2026-11-15): learner said "too many questions, I get bored and leave… I don't feel fun." → MOVE FASTER: recall max 2–3 quick questions, no follow-up chains, at most 1 question per message, get to coding within ~5 min, short messages, more building, less talk.** |
+| Pace note | Day 1: learner said "too many new things at once, I can forget" when given ~10 terms in one message. Max 3–4 new terms per message. Introduce a term only when it is needed. Let the learner write terms in own words. Day 2: learner said "you didn't let me debug it" after I gave 3 problems with big hints at once. When the learner is debugging: say only that a bug exists (or hint step 1), one problem at a time. Wait for `hint`. **Day 2 (2026-11-15): learner said "too many questions, I get bored and leave… I don't feel fun." → MOVE FASTER: recall max 2–3 quick questions, no follow-up chains, at most 1 question per message, get to coding within ~5 min, short messages, more building, less talk.** **2026-12-01: learner said "no big paragraphs — small small paragraphs, easy English." → 1–2 short lines per paragraph, bullets, very simple words.** |
+| Work blocks (2026-12-02) | Learner works in **1-hour timer blocks** and says when each hour ends. Plan each block with a clear goal. Learner is frustrated by re-asking old things: read the session log, do NOT ask what was done before. Goal: finish a full course day per sitting. |
 | Language | Teach in ASD-STE100 Simplified Technical English |
 | Time | 3 hours per day, 15 days (45 hours). V1 at Day 5, Final at Day 15. |
 | Start date | 2026-11-10 |
@@ -162,7 +163,9 @@ Average V1 boss: —  ·  Average final boss: —
 | 2026-11-14 | — | 0 | No session | ⚠️ ~2 days behind plan |
 | 2026-11-15 | Day 2 | ~3 h | POST /markets ✔, Express + GET /markets/:id (return bug fixed), bank ledger ✔, cents ✔, User/Market tables on paper ✔ | Catching up |
 | 2026-11-16 → 11-29 | — | 0 | No sessions (14 days) — learner had exams | ⚠️ Long break (good reason). Course needs ~13 more sessions |
-| 2026-11-30 | Day 2 | (in progress) | Return after long break: short recap, then REST → Git → Prisma | Restart |
+| 2026-11-30 | Day 2 | ~3 h | Recap, REST design, Git + GitHub first push | Restart |
+| 2026-12-01 | Day 2 | ~2–3 h | Prisma schema review, migration, db.ts, started POST /users | Day 2 nearly done (~10 days behind plan) |
+| 2026-12-02 | Day 2 | 2 h planned | Finish users/markets routes + validation | (in progress) |
 
 
 > Format:
@@ -184,3 +187,13 @@ Muddiest point: wants deeper understanding of APIs/routes; how JSON travels as b
 Mood/energy: curious, asks many good "why" questions; a bit impatient with exercises that feel pointless (hello.txt, rule 5) — explain the "why" of each exercise up front.
 Not done: AI rule 5 teach-back (asked 3×, skipped); POST /markets (moved to Day 2, allowed). Teach-back saved to notes/day01.md + drawing notes/day01-system.png ✔.
 Next: Day 2 recall → rule 5 → POST /markets (feel the pain of reading a body in node:http) → switch to Express → bank ledger story → Git setup.
+
+### Day 2 · 2026-11-13, 11-15, 11-30 · RECONSTRUCTED (chat lost, no log written then)
+Done (from TODO + attendance): AI rule 5 ✔; POST /markets with req.on body (201, 400) ✔; Express + GET /markets/:id (return bug) ✔; bank ledger story ✔; cents ✔; User/Market tables on paper ✔; REST route design ✔; Git config, git init, .gitignore, first commit ✔; GitHub repo "hexabytes" (private), manual way: `git remote add` + `git push -u` ✔ (learned -u = upstream).
+Unknown: exact teacher instructions at the end of 11-30 (learner says teacher told them to push). Ask the learner if something is missing.
+At home (11-30 → 12-01, alone): installed Prisma 7 + better-sqlite3 adapter + dotenv; `prisma init` (it also added AI skill folders .agents/.claude/.windsurf); wrote schema.prisma (User, Market, 3 enums). Not migrated yet.
+
+### Day 2 · 2026-12-01 · (in progress)
+Teacher reviewed home work: rename `prisma7.config.ts` → `prisma.config.ts`; gitignore AI skill folders + `*.db`; schema praised; question asked: what does `payOutStatus` add over `status` + `outcome`, and which status after the answer is known? Learner was upset: teacher did not remember last session → added `today is done` trigger + mandatory chat summary to AGENTS.md §3/§6.
+Next: answer the schema question → `npx prisma migrate dev --name init` → routes POST /users, GET /users/:id.
+End state (reconstructed 2026-12-02 from code + TODO; no end log was written): migration `init` ran → `dev.db` ✔. Teacher wrote `src/db.ts` (adapter + PrismaClient). Learner started `POST /users` with `prisma.user.create` + try/catch; an empty `if ()` in the catch (was handling "duplicate mail/userName"). Status 202 used. Schema question about `payOutStatus` — answer not recorded. Not committed yet.

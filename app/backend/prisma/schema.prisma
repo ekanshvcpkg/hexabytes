@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+enum marketStatus {
+Resolved
+notResolved
+Hold
+}
+enum marketOutcome {
+Yes
+No
+}
+
+model User {
+id  Int @id @default(autoincrement()) // this is an id so @unique and also it will auto increase when the new user will come
+mail String @unique
+balance Int @default(0) // // in cents
+userName String @unique
+createdAt DateTime @default(now()) // the database writes the current time when it makes the row.
+
+
+}
+
+model Market {
+id Int @id @default(autoincrement())
+question String
+outcome  marketOutcome ? // now this will make the @default() value as null so we can do == null
+closesAt DateTime
+createdAt DateTime @default(now())
+status marketStatus @default(Hold)
+payOutStatus Boolean ?
+
+}

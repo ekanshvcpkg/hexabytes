@@ -46,9 +46,9 @@ Progress: `[■□□□□□□□□□□□□□□] 1/15 days`  ·  V1 ga
 - [x] Concept: REST design + status codes ✔ 2026-11-30 (designed /markets routes; found nesting alone; status codes 201/400/404 already used in code)
 - [x] Concept: money as integer cents (0.1 + 0.2 surprise) ✔ 2026-11-15 (ran it in node, proposed cents alone)
 - [x] Imagine: design User / Market / Order tables on paper ✔ 2026-11-15 (User + Market drawn; status/outcome values given by teacher; Order table → design it at Day 3 start)
-- [ ] Git: configure name/email, `git init`, `.gitignore`, first commit
-- [ ] Git: create private GitHub repo (`gh auth login`, `gh repo create`), first push
-- [ ] Build: Prisma schema (User, Market) + migration
+- [x] Git: configure name/email, `git init`, `.gitignore`, first commit ✔ 2026-11-30
+- [x] Git: create private GitHub repo (`gh auth login`, `gh repo create`), first push ✔ 2026-11-30 (manual way: web + `git remote add` + `push -u`; learned -u = upstream)
+- [x] Build: Prisma schema (User, Market) + migration ✔ 2026-12-01 (migration `init` ran, dev.db created)
 - [ ] Build: routes for users and markets
 - [ ] Build: validation + 400/404 errors
 - [ ] Interview drill (Day 2 questions)

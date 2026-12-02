@@ -1,9 +1,12 @@
 import http from "node:http"; // library that knows these rules
 import express from "express";
+import { prisma } from "./db.js"
+import { error } from "node:console";
 
 
 const app = express(); //menu book
 
+app.use(express.json()); // for every request, read the JSON text and put the object in req.body
 
 app.get("/markets/:id", (req, res) => {
   // req.params.id  → the value in the URL. For /markets/1, it is the "1".
@@ -20,9 +23,39 @@ app.get("/markets/:id", (req, res) => {
     res.status(400).send("Error-400");
   }
 })
-app.post("/creatAccount", (req, res) => {
-  
+app.post("/users", async (req, res) => { // which mean creat an account
+  try {
+    const { mail, userName } = req.body;
+    const user = await prisma.user.create({ data: { mail, userName } });
+    res.status(201).send({user});
+  } catch (err: any) {
+    if (err.code === "P2002") {
+      res.status(409).send({ error: "mail or userName already taken" });
+      return;
+    }
+    res.status(500).send({error:"Server_Error"});
+  }
+})
 
+app.get("/users/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (Number.isNaN(id)) {
+      res.status(400).send({ error: "Error Not A Number!!" });
+      return;
+    }
+    const user = await prisma.user.findUnique({
+      where: { id }
+    });
+    if (user === null) {
+      res.status(404).send({ error: "The User Is Missing" });
+      return;
+    }
+    res.status(200).send(user);
+  } catch (err: any) {
+    console.log(err);
+    res.status(500).send({error:"Server_Error"});
+  }
 })
 
 
